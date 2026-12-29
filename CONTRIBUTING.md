@@ -98,6 +98,16 @@ Before submitting your changes:
 * Add new tests for new features (if applicable)
 * Make sure everything works as expected
 
+The CLI output snapshots in `test/cli.snapshot.test.ts.snapshot` capture
+English error reports without terminal colors. If a report change is
+intentional, regenerate them with Node's built-in snapshot runner and review
+the resulting diff:
+
+```bash
+node --test --test-update-snapshots test/cli.snapshot.test.ts
+npm test
+```
+
 ---
 
 ## 📤 Submitting a Pull Request
